@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0b0d10;
+  --bg-panel: rgba(15, 19, 25, 0.82);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --text-ivory: #f5f2eb;
+  --text-muted: #9da6b3;
+  --accent-brass: #c9a45c;
+  --paper-bg: #f4f0e8;
+  --paper-ink: #1e2024;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Cutaway 3D floating tags inside canvas overlay */
+.hf-lb {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(15, 19, 25, 0.88);
+  color: #f5f2eb;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+.hf-lb.hf-rm .hf-sz-sub {
+  display: none;
+  font-style: normal;
+  margin-left: 6px;
+  opacity: 0.85;
+  color: #93c5fd;
+}
+.hf-lb.hf-rm.hf-show-sz .hf-sz-sub {
+  display: inline;
+}
+.hf-lb.hf-dm {
+  background: rgba(13, 71, 161, 0.92);
+  border-color: rgba(147, 197, 253, 0.4);
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+}
+.hf-lb.hf-dw {
+  background: rgba(13, 71, 161, 0.82);
+  font-family: var(--font-mono), monospace;
+  font-size: 9.5px;
+  padding: 1px 5px;
+}
+.hf-lb.hf-fn {
+  background: rgba(91, 74, 47, 0.92);
+  border-color: rgba(201, 164, 92, 0.35);
+  font-size: 10px;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Print stylesheet for A3 Landscape architectural sheets */
+@media print {
+  @page {
+    size: A3 landscape;
+    margin: 0;
+  }
+  html,
+  body {
+    overflow: visible !important;
+    height: auto !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheets-container {
+    position: static !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .a3-sheet {
+    width: 420mm !important;
+    height: 297mm !important;
+    zoom: 1 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+}
