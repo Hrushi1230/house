@@ -73,11 +73,11 @@ export function BottomStudioBar({
   return (
     <div
       data-ui-scroll-guard
-      className="fixed inset-x-3 bottom-3 z-30 flex flex-col items-center gap-2 pointer-events-none"
+      className="fixed inset-x-2 bottom-2 z-30 flex flex-col items-center gap-1.5 pointer-events-none sm:inset-x-3 sm:bottom-3 sm:gap-2"
     >
       {/* 3D Laser Tape Measure Readout Banner */}
       {measureMode && (
-        <div className="pointer-events-auto flex items-center gap-3 rounded-xl border border-[#c9a45c]/45 bg-[#0f1319]/92 px-3.5 py-1.5 text-xs text-white shadow-xl backdrop-blur-xl">
+        <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-2 rounded-xl border border-[#c9a45c]/45 bg-[#0f1319]/92 px-3 py-1.5 text-xs text-white shadow-xl backdrop-blur-xl sm:gap-3 sm:px-3.5">
           <Crosshair className="h-3.5 w-3.5 text-[#c9a45c]" />
           {lastMeasurement ? (
             <span className="flex items-center gap-2">
@@ -133,116 +133,119 @@ export function BottomStudioBar({
         </div>
       )}
 
-      {/* Main Dock */}
-      <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/12 bg-[#0f1319]/88 px-3 py-2 shadow-2xl shadow-black/60 backdrop-blur-xl">
-        {/* Camera Angles */}
-        <div className="flex items-center gap-1 border-r border-white/10 pr-2">
-          <Camera className="mr-1 h-3.5 w-3.5 text-[#9da6b3]" />
-          {CAM_PRESETS.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => requestCameraPreset(c.id)}
-              className="rounded-lg bg-white/[0.04] px-2 py-1 text-[11px] text-[#d4d8df] transition hover:bg-white/12 hover:text-white"
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Teleport Go-To */}
-        <div className="flex items-center gap-1.5 border-r border-white/10 pr-2">
-          <select
-            aria-label="Teleport to room"
-            defaultValue=""
-            onChange={(e) => {
-              const idx = Number(e.target.value);
-              const spot = GO_SPOTS[idx];
-              if (spot) requestTeleport(spot.x, spot.z, spot.lv);
-            }}
-            className="rounded-lg border border-white/12 bg-[#0b0d10] px-2 py-1 text-[11px] text-[#f5f2eb]"
-          >
-            <option value="" disabled>
-              Go to room...
-            </option>
-            {GO_SPOTS.map((s, idx) => (
-              <option key={s.label} value={idx}>
-                {s.label}
-              </option>
+      {/* Main Dock: horizontal swipe strip on mobile, multi-group dock on desktop */}
+      <div className="pointer-events-auto flex max-w-full flex-col items-stretch gap-1.5 rounded-2xl border border-white/12 bg-[#0f1319]/90 px-2.5 py-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-2 md:px-3 md:py-2">
+        {/* Row 1: Camera Angles, Teleport & Strata/Layers */}
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 md:contents md:pb-0">
+          {/* Camera Angles */}
+          <div className="flex shrink-0 items-center gap-1 border-r border-white/10 pr-2">
+            <Camera className="mr-1 h-3.5 w-3.5 shrink-0 text-[#9da6b3]" />
+            {CAM_PRESETS.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => requestCameraPreset(c.id)}
+                className="shrink-0 rounded-lg bg-white/[0.04] px-2 py-1 text-[11px] text-[#d4d8df] transition hover:bg-white/12 hover:text-white"
+              >
+                {c.label}
+              </button>
             ))}
-          </select>
+          </div>
+
+          {/* Teleport Go-To */}
+          <div className="flex shrink-0 items-center gap-1.5 border-r border-white/10 pr-2">
+            <select
+              aria-label="Teleport to room"
+              defaultValue=""
+              onChange={(e) => {
+                const idx = Number(e.target.value);
+                const spot = GO_SPOTS[idx];
+                if (spot) requestTeleport(spot.x, spot.z, spot.lv);
+              }}
+              className="rounded-lg border border-white/12 bg-[#0b0d10] px-2 py-1 text-[11px] text-[#f5f2eb]"
+            >
+              <option value="" disabled>
+                Go to room...
+              </option>
+              {GO_SPOTS.map((s, idx) => (
+                <option key={s.label} value={idx}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Exploded Tectonic Slider */}
+          <div className="flex shrink-0 items-center gap-2 border-r border-white/10 pr-2.5">
+            <SplitSquareVertical className="h-3.5 w-3.5 text-[#c9a45c]" />
+            <span className="text-[11px] text-[#c9cfd8]">Explode</span>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.01}
+              value={explodeFactor}
+              onChange={(e) => setExplodeFactor(Number(e.target.value))}
+              className="h-1.5 w-16 accent-[#c9a45c] sm:w-20"
+            />
+            <span className="font-mono-tech w-7 text-[10px] text-[#9da6b3]">
+              {Math.round(explodeFactor * 100)}%
+            </span>
+          </div>
+
+          {/* Structural & Cutaway Layers */}
+          <div className="flex shrink-0 items-center gap-1 md:border-r md:border-white/10 md:pr-2">
+            <button
+              type="button"
+              onClick={() => setShowStructuralStacks(!showStructuralStacks)}
+              className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
+                showStructuralStacks ? 'bg-sky-500 text-white' : 'bg-white/[0.04] text-[#c9cfd8] hover:bg-white/10'
+              }`}
+            >
+              <Layers className="h-3 w-3" />
+              Stacks
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleLayer('size')}
+              className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
+                layers.size ? 'bg-blue-600 text-white' : 'bg-white/[0.04] text-[#c9cfd8] hover:bg-white/10'
+              }`}
+            >
+              <Ruler className="h-3 w-3" />
+              Sizes
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleLayer('furn')}
+              className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
+                layers.furn ? 'bg-amber-700 text-white' : 'bg-white/[0.04] text-[#c9cfd8] hover:bg-white/10'
+              }`}
+            >
+              <Sofa className="h-3 w-3" />
+              Furniture
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleLayer('elec')}
+              className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
+                layers.elec ? 'bg-teal-600 text-white' : 'bg-white/[0.04] text-[#c9cfd8] hover:bg-white/10'
+              }`}
+            >
+              <Lightbulb className="h-3 w-3" />
+              MEP
+            </button>
+          </div>
         </div>
 
-        {/* Exploded Tectonic Slider */}
-        <div className="flex items-center gap-2 border-r border-white/10 pr-2.5">
-          <SplitSquareVertical className="h-3.5 w-3.5 text-[#c9a45c]" />
-          <span className="text-[11px] text-[#c9cfd8]">Explode</span>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.01}
-            value={explodeFactor}
-            onChange={(e) => setExplodeFactor(Number(e.target.value))}
-            className="h-1.5 w-20 accent-[#c9a45c]"
-          />
-          <span className="font-mono-tech w-7 text-[10px] text-[#9da6b3]">
-            {Math.round(explodeFactor * 100)}%
-          </span>
-        </div>
-
-        {/* Structural & Cutaway Layers */}
-        <div className="flex items-center gap-1 border-r border-white/10 pr-2">
-          <button
-            type="button"
-            onClick={() => setShowStructuralStacks(!showStructuralStacks)}
-            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
-              showStructuralStacks ? 'bg-sky-500 text-white' : 'bg-white/[0.04] text-[#c9cfd8] hover:bg-white/10'
-            }`}
-          >
-            <Layers className="h-3 w-3" />
-            Stacks
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleLayer('size')}
-            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
-              layers.size ? 'bg-blue-600 text-white' : 'bg-white/[0.04] text-[#c9cfd8] hover:bg-white/10'
-            }`}
-          >
-            <Ruler className="h-3 w-3" />
-            Sizes
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleLayer('furn')}
-            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
-              layers.furn ? 'bg-amber-700 text-white' : 'bg-white/[0.04] text-[#c9cfd8] hover:bg-white/10'
-            }`}
-          >
-            <Sofa className="h-3 w-3" />
-            Furniture
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleLayer('elec')}
-            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
-              layers.elec ? 'bg-teal-600 text-white' : 'bg-white/[0.04] text-[#c9cfd8] hover:bg-white/10'
-            }`}
-          >
-            <Lightbulb className="h-3 w-3" />
-            MEP
-          </button>
-        </div>
-
-        {/* FX, Gate, Scale Props, Laser Measure & Media Exports */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        {/* Row 2: FX, Gate, Scale Props, Laser Measure & Media Exports */}
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto md:flex-wrap md:justify-center md:overflow-visible">
           <button
             type="button"
             onClick={() => setCompoundWallVisible(!compoundWallVisible)}
             title="Toggle Style-Matched Front Compound Wall & Entry Gate"
-            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
-              compoundWallVisible ? 'bg-amber-400/20 font-semibold text-amber-200 border border-amber-400/35' : 'bg-white/[0.04] text-[#9da6b3] hover:bg-white/10'
+            className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
+              compoundWallVisible ? 'border border-amber-400/35 bg-amber-400/20 font-semibold text-amber-200' : 'bg-white/[0.04] text-[#9da6b3] hover:bg-white/10'
             }`}
           >
             <Shield className="h-3 w-3" />
@@ -252,7 +255,7 @@ export function BottomStudioBar({
             type="button"
             onClick={() => setSitePropsVisible(!sitePropsVisible)}
             title="Toggle Roof Tank, 3kW Solar Array, RWH Hatch & Driveway Car"
-            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
+            className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
               sitePropsVisible ? 'bg-emerald-500/85 font-semibold text-[#0b0d10]' : 'bg-white/[0.04] text-[#c9cfd8] hover:bg-white/10'
             }`}
           >
@@ -263,7 +266,7 @@ export function BottomStudioBar({
             type="button"
             onClick={() => setMeasureMode(!measureMode)}
             title="3D Point-to-Point Laser Measure"
-            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
+            className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
               measureMode ? 'bg-[#f6c453] font-semibold text-[#0b0d10]' : 'bg-white/[0.04] text-[#c9cfd8] hover:bg-white/10'
             }`}
           >
@@ -273,7 +276,7 @@ export function BottomStudioBar({
           <button
             type="button"
             onClick={() => setFxOn(!fxOn)}
-            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
+            className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] transition ${
               fxOn ? 'bg-white/15 text-white' : 'bg-white/[0.04] text-[#9da6b3]'
             }`}
           >
@@ -284,7 +287,7 @@ export function BottomStudioBar({
             type="button"
             onClick={onOpenContactSheet}
             title="Generate 4-Hour Solar & Dusk Comparison Board"
-            className="flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-2 py-1 text-[11px] font-medium text-white transition hover:bg-white/15"
+            className="flex shrink-0 items-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-2 py-1 text-[11px] font-medium text-white transition hover:bg-white/15"
           >
             <Grid2x2 className="h-3 w-3 text-sky-300" />
             4-Hr Study
@@ -293,9 +296,9 @@ export function BottomStudioBar({
             type="button"
             onClick={onToggleVideoRecord}
             title="Record 10s 360° Presentation Video (.webm)"
-            className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+            className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
               videoRecording
-                ? 'border-rose-400 bg-rose-500 text-white animate-pulse'
+                ? 'animate-pulse border-rose-400 bg-rose-500 text-white'
                 : 'border-white/15 bg-white/[0.06] text-white hover:bg-white/15'
             }`}
           >
@@ -306,7 +309,7 @@ export function BottomStudioBar({
             type="button"
             onClick={onDownloadSnapshot}
             title="Download High-Res PNG Render"
-            className="flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-white/15"
+            className="flex shrink-0 items-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-white/15"
           >
             <Download className="h-3 w-3 text-[#c9a45c]" />
             Snapshot
@@ -314,7 +317,7 @@ export function BottomStudioBar({
           <button
             type="button"
             onClick={onStartPhotoRender}
-            className="flex items-center gap-1 rounded-lg bg-[#c9a45c] px-2.5 py-1 text-[11px] font-semibold text-[#0b0d10] transition hover:brightness-110"
+            className="flex shrink-0 items-center gap-1 rounded-lg bg-[#c9a45c] px-2.5 py-1 text-[11px] font-semibold text-[#0b0d10] transition hover:brightness-110"
           >
             <Wrench className="h-3 w-3" />
             Path Trace

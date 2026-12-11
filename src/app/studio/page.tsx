@@ -24,6 +24,11 @@ export default function StudioPage() {
     const store = useHouseStore.getState();
     store.hydrateShortlist();
 
+    if (window.innerWidth < 1024) {
+      store.setDesignDrawerOpen(false);
+      store.setSolarDrawerOpen(false);
+    }
+
     const rawStyle = sp.get('style');
     const rawPalette = sp.get('palette');
     if (rawStyle !== null) {
@@ -121,10 +126,10 @@ export default function StudioPage() {
       {contactSheet && (
         <div
           data-ui-scroll-guard
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6"
         >
-          <div className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-white/15 bg-[#12161f] p-5 shadow-2xl">
-            <div className="mb-3 flex items-center justify-between gap-3">
+          <div className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-white/15 bg-[#12161f] p-3.5 shadow-2xl sm:p-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-widest text-[#c9a45c]">
                   21°N All-Day Solar &amp; Blue-Hour Presentation Board

@@ -92,6 +92,8 @@ interface HouseState {
   sitePropsVisible: boolean;
   compoundWallVisible: boolean;
   valueEng: ValueEngSpec;
+  designDrawerOpen: boolean;
+  solarDrawerOpen: boolean;
 
   pathTrace: PathTraceState;
   cameraPresetRequest: { preset: CameraPreset; nonce: number } | null;
@@ -125,6 +127,8 @@ interface HouseState {
   setSitePropsVisible: (on: boolean) => void;
   setCompoundWallVisible: (on: boolean) => void;
   setValueEng: (patch: Partial<ValueEngSpec>) => void;
+  setDesignDrawerOpen: (open: boolean) => void;
+  setSolarDrawerOpen: (open: boolean) => void;
 
   setMode: (mode: ExploreMode) => void;
   setSunHour: (hour: number) => void;
@@ -209,6 +213,8 @@ export const useHouseStore = create<HouseState>((set, get) => ({
   sitePropsVisible: false,
   compoundWallVisible: true,
   valueEng: DEFAULT_VALUE_ENG,
+  designDrawerOpen: true,
+  solarDrawerOpen: true,
 
   pathTrace: {
     active: false,
@@ -378,6 +384,17 @@ export const useHouseStore = create<HouseState>((set, get) => ({
   setCompoundWallVisible: (compoundWallVisible) => set({ compoundWallVisible }),
   setValueEng: (patch) =>
     set((state) => ({ valueEng: { ...state.valueEng, ...patch } })),
+  setDesignDrawerOpen: (open) =>
+    set((state) => ({
+      designDrawerOpen: open,
+      ...(open && typeof window !== 'undefined' && window.innerWidth < 1024 ? { solarDrawerOpen: false } : {}),
+      ...(open || state.solarDrawerOpen ? {} : {}),
+    })),
+  setSolarDrawerOpen: (open) =>
+    set(() => ({
+      solarDrawerOpen: open,
+      ...(open && typeof window !== 'undefined' && window.innerWidth < 1024 ? { designDrawerOpen: false } : {}),
+    })),
 
   resetStyleColors: () => {
     const { styleId, colorOverrides } = get();

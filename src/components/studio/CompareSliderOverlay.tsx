@@ -63,22 +63,22 @@ export function CompareSliderOverlay() {
 
       {/* Left & Right floating badges */}
       <div
-        className="absolute top-20 -translate-x-full pr-3"
+        className="absolute top-28 -translate-x-full pr-2 sm:pr-3 lg:top-20"
         style={{ left: pct }}
       >
-        <div className="rounded-lg border border-white/15 bg-[#0f1319]/85 px-3 py-1.5 text-right backdrop-blur-md">
-          <div className="text-[10px] uppercase tracking-wider text-[#9da6b3]">Primary</div>
-          <div className="text-xs font-semibold text-white">{leftStyle.name}</div>
+        <div className="rounded-lg border border-white/15 bg-[#0f1319]/85 px-2 py-1 text-right backdrop-blur-md sm:px-3 sm:py-1.5">
+          <div className="text-[9px] uppercase tracking-wider text-[#9da6b3] sm:text-[10px]">Primary</div>
+          <div className="max-w-[110px] truncate text-[11px] font-semibold text-white sm:max-w-none sm:text-xs">{leftStyle.name}</div>
         </div>
       </div>
 
       <div
-        className="absolute top-20 pl-3"
+        className="absolute top-28 pl-2 sm:pl-3 lg:top-20"
         style={{ left: pct }}
       >
-        <div className="rounded-lg border border-white/15 bg-[#0f1319]/85 px-3 py-1.5 backdrop-blur-md">
-          <div className="text-[10px] uppercase tracking-wider text-[#9da6b3]">Comparison</div>
-          <div className="text-xs font-semibold text-white">{rightStyle.name}</div>
+        <div className="rounded-lg border border-white/15 bg-[#0f1319]/85 px-2 py-1 backdrop-blur-md sm:px-3 sm:py-1.5">
+          <div className="text-[9px] uppercase tracking-wider text-[#9da6b3] sm:text-[10px]">Comparison</div>
+          <div className="max-w-[110px] truncate text-[11px] font-semibold text-white sm:max-w-none sm:text-xs">{rightStyle.name}</div>
         </div>
       </div>
     </div>

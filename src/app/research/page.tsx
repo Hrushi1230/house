@@ -92,7 +92,7 @@ export default function ResearchPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0b0d10] px-6 pb-24 pt-24 text-[#f5f2eb]">
+    <main className="min-h-screen bg-[#0b0d10] px-4 pb-24 pt-20 text-[#f5f2eb] sm:px-6 sm:pt-24">
       <div className="mx-auto max-w-7xl space-y-10">
         {/* Header */}
         <motion.div
@@ -309,7 +309,7 @@ export default function ResearchPage() {
         </section>
 
         {/* 2B. Per-Style Color Science & Harmony Studio */}
-        <section className="rounded-3xl border border-white/12 bg-[#12161f] p-6">
+        <section className="rounded-3xl border border-white/12 bg-[#12161f] p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-emerald-400">
@@ -346,13 +346,13 @@ export default function ResearchPage() {
               return (
                 <div
                   key={p.id}
-                  className={`flex flex-col justify-between rounded-2xl border p-4 transition ${
+                  className={`flex min-w-0 flex-col justify-between rounded-2xl border p-4 transition ${
                     isApplied
                       ? 'border-[#c9a45c] bg-[#c9a45c]/12'
                       : 'border-white/10 bg-[#0b0e14] hover:border-white/25'
                   }`}
                 >
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-white">
                         #{idx + 1} {p.n}
@@ -411,8 +411,8 @@ export default function ResearchPage() {
                     </p>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/8 pt-2.5">
-                    <span className="text-[10px] text-[#9da6b3] truncate">{p.finishSpec}</span>
+                  <div className="mt-3 flex min-w-0 items-center justify-between gap-2 border-t border-white/8 pt-2.5">
+                    <span className="min-w-0 flex-1 truncate text-[10px] text-[#9da6b3]">{p.finishSpec}</span>
                     <button
                       type="button"
                       onClick={() => {

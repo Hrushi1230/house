@@ -125,14 +125,14 @@ export function StlStudio() {
   }, [activeResult]);
 
   return (
-    <div className="rounded-3xl border border-white/12 bg-[#12161f] p-6">
+    <div className="rounded-3xl border border-white/12 bg-[#12161f] p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#c9a45c]">
             <Printer className="h-4 w-4" />
             1:100 Physical Scale Model Fabrication (Millimetres)
           </div>
-          <h2 className="mt-1 text-2xl font-semibold text-white">
+          <h2 className="mt-1 text-xl font-semibold text-white sm:text-2xl">
             4-Part Stackable Binary STL Export Studio
           </h2>
         </div>
@@ -200,7 +200,7 @@ export function StlStudio() {
               {activeResult.minT >= 1.2 ? 'FDM 0.4mm Print-Safe ✓' : 'Thin feature check'}
             </span>
           </div>
-          <div ref={mountRef} className="h-[340px] w-full overflow-hidden rounded-xl bg-[#07090d]" />
+          <div ref={mountRef} className="h-[250px] w-full overflow-hidden rounded-xl bg-[#07090d] sm:h-[340px]" />
         </div>
       </div>
     </div>

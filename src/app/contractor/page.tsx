@@ -145,7 +145,7 @@ export default function ContractorPage() {
   }, [activeStyle, layoutVariant]);
 
   return (
-    <main className="min-h-screen bg-[#0b0d10] px-6 pb-24 pt-24 text-[#f5f2eb]">
+    <main className="min-h-screen bg-[#0b0d10] px-4 pb-24 pt-20 text-[#f5f2eb] sm:px-6 sm:pt-24">
       {/* Hidden 960x540 renderer target for crisp Sheet 6 views */}
       <div
         ref={offscreenRef}
@@ -161,8 +161,8 @@ export default function ContractorPage() {
               <FileText className="h-4 w-4" />
               Contractor Execution Package
             </div>
-            <h1 className="font-serif-display mt-1 text-4xl font-semibold text-white sm:text-5xl">
-              A3 Vector Drawings & 1:100 STL Fabrication
+            <h1 className="font-serif-display mt-1 text-3xl font-semibold text-white sm:text-5xl">
+              A3 Vector Drawings &amp; 1:100 STL Fabrication
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-[#9da6b3]">
               Print-ready 1:60 A3 landscape drawing set (Ground, 2nd Floor Dimensioned, Furniture, Electrical MEP, Roof Terrace, 3D Elevations &amp; BOM Scope) plus stackable binary STL models.

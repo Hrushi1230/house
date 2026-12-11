@@ -7,10 +7,10 @@ import { Box, Compass, FileSpreadsheet, Layers3, Sparkles } from 'lucide-react';
 import { getEffectiveStyle, useHouseStore } from '@/stores/useHouseStore';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Showcase', icon: Sparkles },
-  { href: '/studio', label: '3D Studio', icon: Box },
-  { href: '/research', label: 'Research Lab', icon: Compass },
-  { href: '/contractor', label: 'Drawings & STL', icon: FileSpreadsheet },
+  { href: '/', label: 'Showcase', mobileLabel: 'Home', icon: Sparkles },
+  { href: '/studio', label: '3D Studio', mobileLabel: 'Studio', icon: Box },
+  { href: '/research', label: 'Research Lab', mobileLabel: 'Research', icon: Compass },
+  { href: '/contractor', label: 'Drawings & STL', mobileLabel: 'Plans & STL', icon: FileSpreadsheet },
 ];
 
 export function TopNav() {
@@ -21,10 +21,10 @@ export function TopNav() {
   const accentHex = `#${activeStyle.accent.toString(16).padStart(6, '0')}`;
 
   return (
-    <header className="no-print pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3">
+    <header className="no-print pointer-events-none fixed inset-x-0 top-2.5 z-50 flex justify-center px-2 sm:top-3 sm:px-3">
       <nav
         aria-label="Primary architectural navigation"
-        className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/12 bg-[#0f1319]/82 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl"
+        className="no-scrollbar pointer-events-auto flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-white/12 bg-[#0f1319]/85 p-1 shadow-2xl shadow-black/50 backdrop-blur-xl sm:gap-1 sm:p-1.5"
       >
         <Link
           href="/"
@@ -48,7 +48,7 @@ export function TopNav() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`relative flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-medium transition-colors sm:gap-1.5 sm:px-3 sm:text-xs ${
                   active ? 'text-[#0b0d10]' : 'text-[#c9cfd8] hover:text-white'
                 }`}
               >
@@ -60,8 +60,9 @@ export function TopNav() {
                     style={{ backgroundColor: accentHex }}
                   />
                 )}
-                <Icon className="relative z-10 h-3.5 w-3.5" />
-                <span className="relative z-10 whitespace-nowrap">{item.label}</span>
+                <Icon className="relative z-10 h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                <span className="relative z-10 whitespace-nowrap sm:hidden">{item.mobileLabel}</span>
+                <span className="relative z-10 hidden whitespace-nowrap sm:inline">{item.label}</span>
               </Link>
             );
           })}

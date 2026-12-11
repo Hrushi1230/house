@@ -16,11 +16,11 @@ export function PathTracerOverlay({ onSave, onStop }: PathTracerOverlayProps) {
   const pct = Math.min(100, Math.round((pathTrace.samples / Math.max(1, pathTrace.maxSamples)) * 100));
 
   return (
-    <div className="fixed left-1/2 top-20 z-40 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-[#c9a45c]/40 bg-[#0f1319]/92 px-4 py-2.5 text-xs text-white shadow-2xl backdrop-blur-xl">
+    <div className="fixed left-1/2 top-28 z-40 flex max-w-[calc(100vw-24px)] -translate-x-1/2 flex-wrap items-center gap-2.5 rounded-2xl border border-[#c9a45c]/40 bg-[#0f1319]/92 px-3.5 py-2 text-xs text-white shadow-2xl backdrop-blur-xl sm:top-20 sm:gap-3 sm:px-4 sm:py-2.5">
       <div>
         <div className="font-semibold text-[#c9a45c]">{pathTrace.message}</div>
         {pathTrace.active && (
-          <div className="mt-1 h-1.5 w-52 overflow-hidden rounded-full bg-white/10">
+          <div className="mt-1 h-1.5 w-40 overflow-hidden rounded-full bg-white/10 sm:w-52">
             <div className="h-full bg-[#c9a45c] transition-all duration-200" style={{ width: `${pct}%` }} />
           </div>
         )}

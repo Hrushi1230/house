@@ -19,7 +19,8 @@ import { getEffectiveStyle, useHouseStore } from '@/stores/useHouseStore';
 const DEFAULT_WEIGHTS: PriorityWeights = MISSION_PRESETS[0].weights;
 
 export function SolarAndIntelligenceHud() {
-  const [collapsed, setCollapsed] = useState(false);
+  const collapsed = !useHouseStore((s) => s.solarDrawerOpen);
+  const setCollapsed = (c: boolean) => useHouseStore.getState().setSolarDrawerOpen(!c);
   const [advisorOpen, setAdvisorOpen] = useState(false);
   const [weights, setWeights] = useState<PriorityWeights>(DEFAULT_WEIGHTS);
 
@@ -54,7 +55,7 @@ export function SolarAndIntelligenceHud() {
         type="button"
         onClick={() => setCollapsed(false)}
         data-ui-scroll-guard
-        className="fixed right-3 top-20 z-30 flex items-center gap-2 rounded-xl border border-white/12 bg-[#0f1319]/88 px-3 py-2 text-xs font-medium text-white shadow-xl backdrop-blur-xl hover:border-white/25"
+        className="fixed right-2.5 top-[68px] z-30 flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#0f1319]/90 px-2.5 py-1.5 text-xs font-medium text-white shadow-xl backdrop-blur-xl hover:border-white/25 lg:right-3 lg:top-20 lg:gap-2 lg:px-3 lg:py-2"
       >
         <ChevronLeft className="h-3.5 w-3.5 text-[#9da6b3]" />
         <Sun className="h-3.5 w-3.5 text-[#f6c453]" />
@@ -66,7 +67,7 @@ export function SolarAndIntelligenceHud() {
   return (
     <aside
       data-ui-scroll-guard
-      className="fixed bottom-24 right-3 top-20 z-30 flex w-[280px] flex-col gap-2.5 overflow-y-auto pointer-events-none"
+      className="fixed bottom-28 left-2.5 right-2.5 top-[68px] z-40 flex flex-col gap-2.5 overflow-y-auto pointer-events-none sm:left-auto sm:w-[280px] lg:bottom-24 lg:right-3 lg:top-20 lg:z-30"
     >
       {/* 21°N Solar & Shading Telemetry Card */}
       <div className="pointer-events-auto rounded-2xl border border-white/12 bg-[#0f1319]/86 p-3.5 shadow-2xl backdrop-blur-xl">

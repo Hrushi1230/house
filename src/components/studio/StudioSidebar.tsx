@@ -36,7 +36,8 @@ const MODE_OPTIONS: Array<{ id: ExploreMode; label: string; icon: typeof Eye }> 
 ];
 
 export function StudioSidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+  const collapsed = !useHouseStore((s) => s.designDrawerOpen);
+  const setCollapsed = (c: boolean) => useHouseStore.getState().setDesignDrawerOpen(!c);
   const [activeTab, setActiveTab] = useState<'styles' | 'colors' | 'layout'>('styles');
   const [styleFilter, setStyleFilter] = useState<'all' | 'new' | 'classic'>('all');
   const [copiedLink, setCopiedLink] = useState(false);
@@ -105,7 +106,7 @@ export function StudioSidebar() {
             exit={{ opacity: 0, x: -16 }}
             onClick={() => setCollapsed(false)}
             data-ui-scroll-guard
-            className="fixed left-3 top-20 z-30 flex items-center gap-2 rounded-xl border border-white/12 bg-[#0f1319]/88 px-3 py-2 text-xs font-medium text-white shadow-xl backdrop-blur-xl hover:border-white/25"
+            className="fixed left-2.5 top-[68px] z-30 flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#0f1319]/90 px-2.5 py-1.5 text-xs font-medium text-white shadow-xl backdrop-blur-xl hover:border-white/25 lg:left-3 lg:top-20 lg:gap-2 lg:px-3 lg:py-2"
           >
             <Sliders className="h-3.5 w-3.5 text-[#c9a45c]" />
             <span>Design Panel</span>
@@ -122,7 +123,7 @@ export function StudioSidebar() {
             exit={{ opacity: 0, x: -24 }}
             transition={{ type: 'spring', stiffness: 360, damping: 32 }}
             data-ui-scroll-guard
-            className="fixed bottom-24 left-3 top-20 z-30 flex w-[304px] flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0f1319]/86 shadow-2xl shadow-black/60 backdrop-blur-xl"
+            className="fixed bottom-28 left-2.5 right-2.5 top-[68px] z-40 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0f1319]/92 shadow-2xl shadow-black/60 backdrop-blur-xl sm:right-auto sm:w-[304px] lg:bottom-24 lg:left-3 lg:top-20 lg:z-30 lg:bg-[#0f1319]/86"
           >
             {/* Header */}
             <div className="flex items-start justify-between border-b border-white/10 px-4 py-3">

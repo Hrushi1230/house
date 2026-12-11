@@ -57,13 +57,13 @@ export function SolarLabChart() {
     .sort((a, b) => b.shadingPct - a.shadingPct);
 
   return (
-    <div className="rounded-3xl border border-white/12 bg-[#12161f] p-6">
+    <div className="rounded-3xl border border-white/12 bg-[#12161f] p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="text-xs font-semibold uppercase tracking-widest text-[#f6c453]">
             21°N Latitude · West-Facing Facade Study
           </div>
-          <h2 className="mt-1 text-2xl font-semibold text-white">
+          <h2 className="mt-1 text-xl font-semibold text-white sm:text-2xl">
             Hourly West Solar Heat Gain & Facade Shading Mitigation
           </h2>
         </div>
@@ -100,7 +100,7 @@ export function SolarLabChart() {
           step={0.25}
           value={sunHour}
           onChange={(e) => setSunHour(Number(e.target.value))}
-          className="h-1.5 flex-1 min-w-[180px] accent-[#f6c453]"
+          className="h-1.5 min-w-[120px] flex-1 accent-[#f6c45c]"
         />
         <span className="font-mono-tech text-xs font-semibold text-[#f6c453]">{formatHour(sunHour)}</span>
         <div className="flex flex-wrap gap-3 text-xs text-[#c9cfd8]">

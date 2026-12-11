@@ -28,7 +28,7 @@ export function WalkTouchHud({ canvasRef }: WalkTouchHudProps) {
       </div>
 
       {/* Touch / quick step buttons */}
-      <div className="fixed bottom-28 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-2xl border border-white/15 bg-[#0f1319]/85 p-2 backdrop-blur-xl md:hidden">
+      <div className="fixed bottom-32 left-1/2 z-30 flex -translate-x-1/2 touch-none select-none items-center gap-1.5 rounded-2xl border border-white/15 bg-[#0f1319]/85 p-2 backdrop-blur-xl md:hidden">
         <button
           type="button"
           onPointerDown={() => setMove(0, -1)}

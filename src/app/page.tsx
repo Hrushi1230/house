@@ -65,19 +65,19 @@ export default function ShowcaseHomePage() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d10]/90 via-transparent to-[#0b0d10]/45" />
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 py-12">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-8 sm:px-6 sm:py-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
             className="max-w-2xl"
           >
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs tracking-wider text-[#c9a45c] uppercase backdrop-blur-md">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[10.5px] tracking-wider text-[#c9a45c] uppercase backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-xs">
               <Sparkles className="h-3.5 w-3.5" />
               30 × 37 ft · Two-Storey Transformation Research
             </div>
 
-            <h1 className="font-serif-display text-5xl font-semibold leading-[1.03] tracking-tight text-white sm:text-7xl">
+            <h1 className="font-serif-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-7xl">
               West-Facing Craft,{' '}
               <span className="italic" style={{ color: activeStyle.accentHex }}>
                 Fifteen Editions.
@@ -119,7 +119,7 @@ export default function ShowcaseHomePage() {
         </div>
 
         {/* Live Hero Style Switcher Strip */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
           <div className="rounded-2xl border border-white/12 bg-[#0f1319]/80 p-3 backdrop-blur-xl">
             <div className="mb-2 flex items-center justify-between px-1 text-[11px] text-[#9da6b3]">
               <span>PREVIEW LIVE ELEVATION IN HERO STAGE:</span>
@@ -186,14 +186,14 @@ export default function ShowcaseHomePage() {
         </div>
       </section>
 
-      {/* Section 3: Complete 9-Style Architectural Gallery */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      {/* Section 3: Complete Architectural Gallery */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="text-xs font-semibold uppercase tracking-widest text-[#c9a45c]">
               Architectural Catalogue · 6 New Flagships + 8 Classics + Original
             </div>
-            <h2 className="font-serif-display mt-1 text-4xl font-semibold text-white sm:text-5xl">
+            <h2 className="font-serif-display mt-1 text-3xl font-semibold text-white sm:text-5xl">
               Fifteen Elevation Studies on One Structural Grid
             </h2>
           </div>
